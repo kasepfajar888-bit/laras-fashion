@@ -150,6 +150,37 @@
   .btn-add svg{width:17px;height:17px}
   .btn-buy{flex:1;background:var(--wa);color:#fff;border:0;border-radius:12px;font-weight:700;font-size:14px;padding:11px 10px}
   .btn-buy:hover{background:var(--wa-dark)}
+
+  /* ---------- stok, varian warna & form checkout ---------- */
+  .stock-line{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700}
+  .stock-line i{width:8px;height:8px;border-radius:99px;flex:none;display:inline-block}
+  .stock-line.ok{color:var(--green)} .stock-line.ok i{background:var(--green)}
+  .stock-line.low{color:var(--gold)} .stock-line.low i{background:var(--gold)}
+  .stock-line.out{color:var(--accent)} .stock-line.out i{background:var(--accent)}
+  .badge.soldout{background:var(--ink);color:var(--bg)}
+  .card.soldout .card-media img{filter:grayscale(.55);opacity:.72}
+  .dots{display:flex;gap:6px;align-items:center;margin-top:1px}
+  .dots .dot{width:15px;height:15px;border-radius:99px;border:1px solid var(--line-strong);flex:none}
+  .dots span.lbl{font-size:12px;color:var(--muted)}
+  .btn-add[disabled],.btn-buy[disabled]{opacity:.45;cursor:not-allowed}
+  .colors{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 4px;align-items:center}
+  .color-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px 7px 8px;font-weight:700;font-size:13.5px;min-height:40px}
+  .color-btn i{width:20px;height:20px;border-radius:99px;border:1px solid var(--line-strong);flex:none}
+  .color-btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+  .drawer-form{border-top:1px solid var(--line);padding:16px 20px 6px;overflow-y:auto;max-height:46dvh;flex:none;background:var(--surface2)}
+  .drawer-form[hidden]{display:none}
+  .drawer-form h4{margin:0 0 4px;font-size:15.5px}
+  .drawer-form .hint{font-size:13px;color:var(--muted);margin:0 0 12px}
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+  .field input,.field textarea{width:100%;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:11px;padding:10px 13px;font-size:14.5px;font-family:inherit;min-height:44px}
+  .field textarea{min-height:64px;resize:vertical}
+  .field input.err,.field textarea.err{border-color:var(--accent);outline:2px solid var(--accent-soft)}
+  .field-row{display:grid;grid-template-columns:1fr 108px;gap:10px}
+  .pay-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pay-btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:11px;padding:9px 12px;font-weight:700;font-size:13.5px;text-align:left;display:flex;flex-direction:column;gap:1px;justify-content:center}
+  .pay-btn small{font-weight:500;color:var(--muted);font-size:12px}
+  .pay-btn[aria-pressed="true"]{border-color:var(--ink);background:var(--bg2);box-shadow:0 0 0 1px var(--ink)}
   .empty{display:none;text-align:center;padding:52px 20px;color:var(--muted)}
   .empty b{display:block;font-size:19px;color:var(--ink);margin-bottom:6px;font-family:"Playfair Display",Georgia,serif}
 
@@ -496,9 +527,9 @@
   <section class="block wrap" id="cara-order">
     <h2 class="sec-title">Cara Order — 3 Langkah Saja</h2>
     <div class="steps">
-      <div class="step"><span class="num">01</span><b>Pilih &amp; Masukkan Keranjang</b><p>Telusuri katalog, pilih ukuran, lalu tambahkan produk yang kamu suka ke keranjang.</p></div>
-      <div class="step"><span class="num">02</span><b>Checkout via WhatsApp</b><p>Tekan tombol checkout — rincian pesananmu otomatis terkirim ke admin, tinggal konfirmasi alamat.</p></div>
-      <div class="step"><span class="num">03</span><b>Bayar &amp; Tunggu Paket</b><p>Transfer, e-wallet, atau COD. Resi dikirim begitu paket meluncur, biasanya di hari yang sama.</p></div>
+      <div class="step"><span class="num">01</span><b>Pilih Ukuran &amp; Warna</b><p>Telusuri katalog — setiap produk ada label Tersedia atau Sold Out. Pilih ukuran dan varian warna, lalu masukkan ke keranjang.</p></div>
+      <div class="step"><span class="num">02</span><b>Isi Alamat &amp; Metode Pembayaran</b><p>Langsung di web ini: isi nama, alamat lengkap pengiriman, dan pilih metode pembayaran — transfer bank, e-wallet, QRIS, atau COD.</p></div>
+      <div class="step"><span class="num">03</span><b>Kirim &amp; Tunggu Paket</b><p>Tekan “Kirim Pesanan” — semua rincian otomatis terkirim ke WhatsApp admin. Resi menyusul begitu paket meluncur, biasanya di hari yang sama.</p></div>
     </div>
   </section>
 
@@ -521,6 +552,10 @@
       <details>
         <summary>Kalau barangnya tidak sesuai atau cacat bagaimana?</summary>
         <p>Foto/video unboxing saat paket dibuka, kirim ke admin maksimal 3 hari setelah barang diterima. Barang cacat atau salah kirim kami ganti baru atau refund penuh — ongkir retur kami tanggung.</p>
+      </details>
+      <details>
+        <summary>Metode pembayaran apa saja yang diterima?</summary>
+        <p>Transfer bank (BCA, BRI, Mandiri), e-wallet (OVO, DANA, GoPay), QRIS, dan COD bayar di tempat. Pilih metodenya langsung di formulir checkout di keranjang — pilihanmu ikut terkirim ke admin bersama alamat pengirimanmu.</p>
       </details>
       <details>
         <summary>Apakah ada harga khusus untuk reseller?</summary>
@@ -600,6 +635,26 @@
     </button>
   </div>
   <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-form" id="drawerForm" hidden>
+    <h4>Alamat Pengiriman &amp; Pembayaran</h4>
+    <p class="hint">Isi langsung di sini — pesananmu terkirim lengkap ke WhatsApp admin, tinggal tekan kirim.</p>
+    <div class="field"><label for="fName">Nama penerima *</label><input id="fName" type="text" autocomplete="name" placeholder="Nama lengkap penerima" /></div>
+    <div class="field"><label for="fPhone">No. HP / WhatsApp *</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" /></div>
+    <div class="field"><label for="fAddr">Alamat lengkap *</label><textarea id="fAddr" autocomplete="street-address" placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan"></textarea></div>
+    <div class="field-row">
+      <div class="field"><label for="fCity">Kota / Kabupaten *</label><input id="fCity" type="text" placeholder="cth. Bandung" /></div>
+      <div class="field"><label for="fZip">Kode Pos</label><input id="fZip" type="text" inputmode="numeric" placeholder="40115" /></div>
+    </div>
+    <div class="field"><label>Metode pembayaran *</label>
+      <div class="pay-opts" id="payOpts">
+        <button type="button" class="pay-btn" data-pay="Transfer Bank" aria-pressed="true">Transfer Bank<small>BCA / BRI / Mandiri</small></button>
+        <button type="button" class="pay-btn" data-pay="E-Wallet" aria-pressed="false">E-Wallet<small>OVO / DANA / GoPay</small></button>
+        <button type="button" class="pay-btn" data-pay="QRIS" aria-pressed="false">QRIS<small>Semua aplikasi pembayaran</small></button>
+        <button type="button" class="pay-btn" data-pay="COD" aria-pressed="false">COD<small>Bayar di tempat</small></button>
+      </div>
+    </div>
+    <div class="field"><label for="fNote">Catatan (opsional)</label><input id="fNote" type="text" placeholder="cth. titip di satpam, warna cadangan, dll." /></div>
+  </div>
   <div class="drawer-foot" id="drawerFoot">
     <div class="rowline"><span>Subtotal</span><span id="subTotal">Rp0</span></div>
     <div class="rowline"><span>Ongkir</span><span id="shipCost">—</span></div>
@@ -607,7 +662,7 @@
     <div class="rowline total"><span>Total</span><span id="grandTotal">Rp0</span></div>
     <button class="btn btn-wa" id="checkoutBtn" style="width:100%;margin-top:6px">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.6 8.6 0 0 1-4.2-3.7c-.3-.5.3-.5.7-1.5a.6.6 0 0 0 0-.6c-.1-.3-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4A3.4 3.4 0 0 0 6 9.6a6 6 0 0 0 1.2 3.2 13.5 13.5 0 0 0 5.2 4.6c1.9.9 2.2.8 3 .6a5 5 0 0 0 1.5-1l.5-1.2a1.6 1.6 0 0 0-.3-1.4ZM12 22a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.3-.4A10 10 0 1 1 12 22Zm0-21.8A11.8 11.8 0 0 0 1.9 17.6L.1 24l6.6-1.7A11.8 11.8 0 1 0 12 .2Z"/></svg>
-      Checkout via WhatsApp
+      Kirim Pesanan via WhatsApp
     </button>
   </div>
 </aside>
@@ -629,9 +684,12 @@
           <span class="was" id="mWas"></span>
           <span class="off" id="mOff"></span>
         </div>
+        <div class="stock-line" id="mStock" style="margin-top:10px"></div>
         <p class="desc" id="mDesc"></p>
         <div class="opt-label">Ukuran</div>
         <div class="sizes" id="mSizes"></div>
+        <div class="opt-label">Varian Warna</div>
+        <div class="colors" id="mColors"></div>
         <div class="opt-label">Jumlah</div>
         <div class="qty" style="margin-top:8px">
           <button id="mMinus" aria-label="Kurangi jumlah">−</button>
@@ -683,10 +741,31 @@ var PRODUCTS = [
     desc:"Satchel marun model doctor bag dengan dua handle dan tali panjang lepas-pasang. Struktur kokoh, cocok untuk kerja maupun acara formal." }
 ];
 
+/* stok & varian warna per produk (stock 0 = sold out) */
+var EXTRA = {
+  1:{stock:14, colors:[["Hitam","#26221f"],["Marun","#6e2434"],["Navy","#26334e"]]},
+  2:{stock:8,  colors:[["Hijau Zamrud","#0e5c46"],["Hitam","#26221f"]]},
+  3:{stock:21, colors:[["Merah","#a92c31"],["Hitam","#26221f"]]},
+  4:{stock:0,  colors:[["Merah","#a1232b"],["Krem","#e0cfb4"]]},
+  5:{stock:3,  colors:[["Marun","#5e2233"],["Coklat","#7a4a2b"],["Hitam","#26221f"]]},
+  6:{stock:6,  colors:[["Putih Gading","#ece2d0"],["Hitam","#26221f"]]},
+  7:{stock:11, colors:[["Denim Biru","#41618a"],["Denim Hitam","#2c3038"]]},
+  8:{stock:0,  colors:[["Denim Biru","#41618a"]]},
+  9:{stock:26, colors:[["Putih","#f4f1ea"],["Krem","#e0cfb4"],["Sage","#a9b79b"]]},
+  10:{stock:17, colors:[["Coklat","#7a4a2b"],["Hitam","#26221f"],["Tan","#bd8a4e"]]},
+  11:{stock:4, colors:[["Marun","#5e2233"],["Hitam","#26221f"]]}
+};
+PRODUCTS.forEach(function(p){
+  var e = EXTRA[p.id]; if (!e) return;
+  p.stock = e.stock;
+  p.colors = e.colors.map(function(c){ return {name:c[0], hex:c[1]}; });
+});
+
 var state = { cat:"semua", query:"", sort:"laris" };
-var cart = {};   // key: productId|size -> {id,size,qty}
+var cart = {};   // key: productId|size|color -> {id,size,color,qty}
 var wishlist = {};
-var modalProduct = null, modalSize = null, modalQty = 1;
+var modalProduct = null, modalSize = null, modalColor = null, modalQty = 1;
+var payMethod = "Transfer Bank";
 
 function rupiah(n){ return "Rp" + n.toLocaleString("id-ID"); }
 function byId(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
@@ -719,21 +798,34 @@ function renderGrid(){
   var html = "";
   list.forEach(function(p){
     var off = p.was ? Math.round((1 - p.price/p.was)*100) : 0;
-    html += '<article class="card">'
+    var out = p.stock===0;
+    var stockHtml = out
+      ? '<div class="stock-line out"><i></i>Sold Out — stok habis</div>'
+      : (p.stock<=5
+        ? '<div class="stock-line low"><i></i>Tersedia — sisa '+p.stock+' lagi</div>'
+        : '<div class="stock-line ok"><i></i>Tersedia</div>');
+    var dotsHtml = '<div class="dots">'
+      + p.colors.map(function(c){ return '<span class="dot" style="background:'+c.hex+'" title="Warna '+c.name+'"></span>'; }).join("")
+      + '<span class="lbl">'+p.colors.length+' varian warna</span></div>';
+    html += '<article class="card'+(out?' soldout':'')+'">'
       + '<button class="card-media" data-action="view" data-id="'+p.id+'" aria-label="Lihat detail '+p.name+'">'
-      + '<img src="'+p.img+'" alt="'+p.alt+'" loading="lazy" />' + badgeHtml(p.badge) + '</button>'
+      + '<img src="'+p.img+'" alt="'+p.alt+'" loading="lazy" />' + (out ? '<span class="badge soldout">Sold Out</span>' : badgeHtml(p.badge)) + '</button>'
       + '<button class="wish'+(wishlist[p.id]?' active':'')+'" data-action="wish" data-id="'+p.id+'" aria-label="Simpan '+p.name+' ke favorit">'
       + '<svg viewBox="0 0 24 24" fill="'+(wishlist[p.id]?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>'
       + '<div class="card-body">'
       + '<span class="card-cat">'+p.catLabel+'</span>'
       + '<h3 class="card-name" data-action="view" data-id="'+p.id+'">'+p.name+'</h3>'
       + '<div class="card-rate"><span class="stars">'+stars(p.rating)+'</span><span>'+p.rating.toFixed(1)+' ('+p.reviews+') • Terjual '+p.sold.toLocaleString("id-ID")+'</span></div>'
+      + stockHtml
+      + dotsHtml
       + '<div class="card-price"><span class="now">'+rupiah(p.price)+'</span>'
       + (p.was ? '<span class="was">'+rupiah(p.was)+'</span><span class="off">−'+off+'%</span>' : '')
       + '</div>'
       + '<div class="card-actions">'
-      + '<button class="btn-add" data-action="add" data-id="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>+ Keranjang</button>'
-      + '<button class="btn-buy" data-action="buy" data-id="'+p.id+'">Beli Sekarang</button>'
+      + (out
+        ? '<button class="btn-add" disabled>Stok Habis</button><button class="btn-buy" disabled>Sold Out</button>'
+        : '<button class="btn-add" data-action="add" data-id="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>+ Keranjang</button>'
+        + '<button class="btn-buy" data-action="buy" data-id="'+p.id+'">Beli Sekarang</button>')
       + '</div></div></article>';
   });
   grid.innerHTML = html;
@@ -744,13 +836,16 @@ function cartList(){ var arr=[]; for (var k in cart) arr.push(cart[k]); return a
 function cartCount(){ return cartList().reduce(function(s,i){return s+i.qty;},0); }
 function cartSubtotal(){ return cartList().reduce(function(s,i){return s + byId(i.id).price*i.qty;},0); }
 
-function addToCart(id, size, qty){
+function addToCart(id, size, color, qty, silent){
   var p = byId(id);
+  if (p.stock===0){ showToast("Maaf, "+p.name+" sudah sold out"); return false; }
   var sz = size || (p.sizes.indexOf("M")>-1 ? "M" : p.sizes[0]);
-  var key = id+"|"+sz;
-  if (cart[key]) cart[key].qty += qty; else cart[key] = {id:id, size:sz, qty:qty};
+  var col = color || p.colors[0].name;
+  var key = id+"|"+sz+"|"+col;
+  if (cart[key]) cart[key].qty += qty; else cart[key] = {id:id, size:sz, color:col, qty:qty};
   renderCart();
-  showToast(p.name+" ("+sz+") masuk keranjang");
+  if (!silent) showToast(p.name+" ("+sz+" • "+col+") masuk keranjang");
+  return true;
 }
 function renderCart(){
   var n = cartCount(), sub = cartSubtotal();
@@ -764,9 +859,9 @@ function renderCart(){
     box.innerHTML = '<div class="drawer-empty"><b style="display:block;font-size:17px;color:var(--ink);margin-bottom:6px">Keranjangmu masih kosong</b>Yuk, lihat-lihat katalog dulu — lagi banyak promo.</div>';
   } else {
     box.innerHTML = items.map(function(i){
-      var p = byId(i.id), key = i.id+"|"+i.size;
+      var p = byId(i.id), key = i.id+"|"+i.size+"|"+i.color;
       return '<div class="citem"><img src="'+p.img+'" alt="" />'
-        + '<div><b>'+p.name+'</b><span class="meta">Ukuran: '+i.size+'</span>'
+        + '<div><b>'+p.name+'</b><span class="meta">Ukuran: '+i.size+' • Warna: '+i.color+'</span>'
         + '<div class="qty"><button data-cart="minus" data-key="'+key+'" aria-label="Kurangi">−</button><span>'+i.qty+'</span><button data-cart="plus" data-key="'+key+'" aria-label="Tambah">+</button></div></div>'
         + '<div style="text-align:right"><div class="pr">'+rupiah(p.price*i.qty)+'</div><button class="rm" data-cart="remove" data-key="'+key+'">Hapus</button></div></div>';
     }).join("");
@@ -780,6 +875,7 @@ function renderCart(){
   else if (items.length) note.textContent = "Selamat — pesananmu dapat gratis ongkir!";
   else note.textContent = "";
   document.getElementById("checkoutBtn").style.opacity = items.length ? "1" : ".55";
+  document.getElementById("drawerForm").hidden = items.length===0;
 }
 function openDrawer(){
   document.getElementById("cartDrawer").classList.add("open");
@@ -791,31 +887,60 @@ function closeDrawer(){
   document.getElementById("cartDrawer").setAttribute("aria-hidden","true");
   document.getElementById("scrim").classList.remove("open");
 }
+function fieldVal(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+function fieldMark(id, ok){ var el = document.getElementById(id); if (el) el.classList.toggle("err", !ok); return ok; }
 function checkoutWA(){
   var items = cartList();
   if (!items.length){ showToast("Keranjang masih kosong — pilih produk dulu ya"); return; }
+  var name = fieldVal("fName"), phone = fieldVal("fPhone"), addr = fieldVal("fAddr"),
+      city = fieldVal("fCity"), zip = fieldVal("fZip"), note = fieldVal("fNote");
+  var ok = true;
+  ok = fieldMark("fName", !!name) && ok;
+  ok = fieldMark("fPhone", !!phone) && ok;
+  ok = fieldMark("fAddr", !!addr) && ok;
+  ok = fieldMark("fCity", !!city) && ok;
+  if (!ok){
+    showToast("Lengkapi nama, no. HP, alamat & kota dulu ya");
+    var bad = document.querySelector(".drawer-form .err");
+    if (bad){ bad.scrollIntoView({behavior:"smooth", block:"center"}); bad.focus({preventScroll:true}); }
+    return;
+  }
   var sub = cartSubtotal(), ship = sub>=FREE_SHIP_MIN ? 0 : SHIP_COST;
   var lines = ["Halo LARAS, saya mau order:"];
   items.forEach(function(i, idx){
     var p = byId(i.id);
-    lines.push((idx+1)+". "+p.name+" — Ukuran "+i.size+" × "+i.qty+" = "+rupiah(p.price*i.qty));
+    lines.push((idx+1)+". "+p.name+" — Ukuran "+i.size+", Warna "+i.color+" × "+i.qty+" = "+rupiah(p.price*i.qty));
   });
   lines.push("");
   lines.push("Subtotal: "+rupiah(sub));
   lines.push("Ongkir: "+(ship===0 ? "GRATIS" : rupiah(ship)));
   lines.push("Total: "+rupiah(sub+ship));
   lines.push("");
-  lines.push("Nama: ");
-  lines.push("Alamat lengkap: ");
-  lines.push("Pembayaran: Transfer / E-wallet / COD (pilih salah satu)");
+  lines.push("— Data Pengiriman —");
+  lines.push("Nama: "+name);
+  lines.push("No. HP: "+phone);
+  lines.push("Alamat: "+addr);
+  lines.push("Kota: "+city+(zip ? " ("+zip+")" : ""));
+  lines.push("Metode pembayaran: "+payMethod+(payMethod==="COD" ? " (bayar di tempat)" : ""));
+  if (note) lines.push("Catatan: "+note);
   window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(lines.join("\n")), "_blank");
 }
 function buyNow(id){
   var p = byId(id);
-  var sz = (modalProduct && modalProduct.id===id && modalSize) ? modalSize : (p.sizes.indexOf("M")>-1 ? "M" : p.sizes[0]);
-  var qty = (modalProduct && modalProduct.id===id) ? modalQty : 1;
-  var text = "Halo LARAS, saya mau beli:\n\n"+p.name+"\nUkuran: "+sz+"\nJumlah: "+qty+"\nHarga: "+rupiah(p.price*qty)+"\n\nDitunggu konfirmasi stok & ongkirnya ya.";
-  window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(text), "_blank");
+  var fromModal = modalProduct && modalProduct.id===id;
+  var sz = fromModal && modalSize ? modalSize : (p.sizes.indexOf("M")>-1 ? "M" : p.sizes[0]);
+  var col = fromModal ? modalColor : null;
+  var qty = fromModal ? modalQty : 1;
+  if (!addToCart(id, sz, col, qty, true)) return;
+  closeModal();
+  openDrawer();
+  showToast("Pesanan masuk keranjang — lengkapi alamat & pembayaran, lalu kirim");
+  setTimeout(function(){
+    var f = document.getElementById("drawerForm");
+    if (f) f.scrollIntoView({behavior:"smooth", block:"start"});
+    var n = document.getElementById("fName");
+    if (n && !n.value) n.focus({preventScroll:true});
+  }, 350);
 }
 
 /* ---------- quick view ---------- */
@@ -834,13 +959,27 @@ function openModal(id){
   else { was.style.display="none"; off.style.display="none"; }
   document.getElementById("mDesc").textContent = p.desc;
   document.getElementById("mQty").textContent = "1";
+  modalColor = p.colors[0].name;
+  var ms = document.getElementById("mStock");
+  if (p.stock===0){ ms.className = "stock-line out"; ms.innerHTML = "<i></i>Sold Out — stok habis. Chat admin untuk info restock."; }
+  else if (p.stock<=5){ ms.className = "stock-line low"; ms.innerHTML = "<i></i>Tersedia — sisa "+p.stock+" pcs, jangan sampai kehabisan"; }
+  else { ms.className = "stock-line ok"; ms.innerHTML = "<i></i>Tersedia — stok aman ("+p.stock+" pcs)"; }
+  var mAdd = document.getElementById("mAdd"), mBuy = document.getElementById("mBuy");
+  mAdd.disabled = p.stock===0; mBuy.disabled = p.stock===0;
+  mAdd.textContent = p.stock===0 ? "Stok Habis" : "+ Keranjang";
   renderModalSizes();
+  renderModalColors();
   document.getElementById("quickModal").classList.add("open");
   document.body.style.overflow = "hidden";
 }
 function renderModalSizes(){
   document.getElementById("mSizes").innerHTML = modalProduct.sizes.map(function(s){
     return '<button class="size-btn" data-size="'+s+'" aria-pressed="'+(s===modalSize)+'">'+s+'</button>';
+  }).join("");
+}
+function renderModalColors(){
+  document.getElementById("mColors").innerHTML = modalProduct.colors.map(function(c){
+    return '<button class="color-btn" data-color="'+c.name+'" aria-pressed="'+(c.name===modalColor)+'"><i style="background:'+c.hex+'"></i>'+c.name+'</button>';
   }).join("");
 }
 function closeModal(){
@@ -866,7 +1005,7 @@ document.getElementById("productGrid").addEventListener("click", function(e){
   var id = parseInt(el.getAttribute("data-id"), 10);
   var act = el.getAttribute("data-action");
   if (act==="view") openModal(id);
-  else if (act==="add") addToCart(id, null, 1);
+  else if (act==="add") addToCart(id, null, null, 1);
   else if (act==="buy") buyNow(id);
   else if (act==="wish"){
     if (wishlist[id]) delete wishlist[id]; else { wishlist[id]=true; showToast(byId(id).name+" disimpan ke favorit"); }
@@ -904,6 +1043,14 @@ document.getElementById("fabCart").addEventListener("click", openDrawer);
 document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
 document.getElementById("scrim").addEventListener("click", closeDrawer);
 document.getElementById("checkoutBtn").addEventListener("click", checkoutWA);
+document.getElementById("payOpts").addEventListener("click", function(e){
+  var b = e.target.closest("[data-pay]"); if (!b) return;
+  payMethod = b.getAttribute("data-pay");
+  this.querySelectorAll(".pay-btn").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+});
+document.querySelectorAll(".drawer-form input, .drawer-form textarea").forEach(function(el){
+  el.addEventListener("input", function(){ el.classList.remove("err"); });
+});
 document.getElementById("wishBtn").addEventListener("click", function(){
   var n = Object.keys(wishlist).length;
   showToast(n ? "Kamu punya "+n+" produk favorit — klik ikon hati di produk untuk mengubahnya" : "Belum ada favorit — klik ikon hati di produk yang kamu suka");
@@ -913,6 +1060,8 @@ document.getElementById("quickModal").addEventListener("click", function(e){
   if (e.target===this) closeModal();
   var sz = e.target.closest("[data-size]");
   if (sz){ modalSize = sz.getAttribute("data-size"); renderModalSizes(); }
+  var cb = e.target.closest("[data-color]");
+  if (cb){ modalColor = cb.getAttribute("data-color"); renderModalColors(); }
 });
 document.getElementById("mMinus").addEventListener("click", function(){
   if (modalQty>1){ modalQty--; document.getElementById("mQty").textContent = modalQty; }
@@ -922,7 +1071,7 @@ document.getElementById("mPlus").addEventListener("click", function(){
 });
 document.getElementById("mAdd").addEventListener("click", function(){
   if (!modalProduct) return;
-  addToCart(modalProduct.id, modalSize, modalQty);
+  addToCart(modalProduct.id, modalSize, modalColor, modalQty);
   closeModal(); openDrawer();
 });
 document.getElementById("mBuy").addEventListener("click", function(){
